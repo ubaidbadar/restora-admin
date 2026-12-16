@@ -16,13 +16,17 @@ The backend enforces verified sessions and platform-specific roles. A restaurant
 ## Run locally
 
 ```bash
-npm install
+npm ci
 cp .env.example .env
-npm run dev
 npm run verify
+npm run dev
 ```
 
-Configure `VITE_API_URL` to the development API. In local development, the Vite proxy forwards `/api` to the API; in a hosted build the API origin is taken from `VITE_API_URL`.
+Use Node 24 and a separate local Restora backend with a development database. Set PORT=3001 on the backend or edit VITE_API_URL to match its actual port. Include http://localhost:5174 in both CLIENT_ORIGIN and PLATFORM_ADMIN_ORIGINS for local use. Configure a verified development account in PLATFORM_ADMIN_BOOTSTRAP_EMAILS on the backend only. Restart the backend after changing its environment.
+
+Open http://localhost:5174. Vite proxies /api in development. The browser uses /api/auth for Better Auth and /api/v1/platform for platform data. For a hosted build, set VITE_API_URL to the HTTPS backend origin or leave it empty with a same-origin /api proxy. Configure SPA fallback to index.html for application routes, excluding API paths and static assets. Never ship a local .env value in a production build.
+
+The UI follows [.claude/app-structure-forms-ui/SKILL.md](.claude/app-structure-forms-ui/SKILL.md). npm run verify checks TypeScript, ESLint, Vitest and the production build.
 
 ## Backend security configuration
 
